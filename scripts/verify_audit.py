@@ -8,11 +8,15 @@ the authors' public OSF archive for Lu, Nisbett, & Morris (2020, PNAS)
 
 Usage:
     python3 scripts/verify_audit.py
+    python3 scripts/verify_audit.py --osf-zip /path/to/tgak4.zip
     python3 scripts/verify_audit.py --osf-dir "/path/to/Bamboo Ceiling Data and R Code"
 """
 
 import argparse
+import hashlib
 import io
+import sys
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -23,18 +27,62 @@ from scipy import stats
 
 OSF_ZIP_URL = "https://osf.io/download/tgak4/"
 OSF_ROOT = "Bamboo Ceiling Data and R Code"
+WAYBACK_OSF_META_URL = (
+    "https://web.archive.org/web/20261211134915/"
+    "https://api.osf.io/v2/files/5df3e886f7ca8e000a9943ce/"
+)
+EXPECTED_SHA256 = "89443ffc9e5d32db9b495831275d66c163c210832ffca3d7a13f2e38f2290639"
 
 
 class OSFLoader:
-    """Loads files from either a local unzipped OSF directory or the live OSF zip."""
+    """Loads files from an unzipped OSF folder, local zip, or live OSF download."""
 
-    def __init__(self, osf_dir=None):
+    def __init__(self, osf_dir=None, osf_zip=None):
         self.osf_dir = Path(osf_dir) if osf_dir else None
         self.zf = None
-        if self.osf_dir is None:
-            print(f"Downloading public OSF archive ({OSF_ZIP_URL})...")
-            raw = urllib.request.urlopen(OSF_ZIP_URL, timeout=60).read()
-            self.zf = zipfile.ZipFile(io.BytesIO(raw))
+        if self.osf_dir is not None:
+            return
+
+        if osf_zip is not None:
+            self._open_local_zip(Path(osf_zip))
+            return
+
+        try:
+            print(f"Downloading OSF archive ({OSF_ZIP_URL})...")
+            raw = urllib.request.urlopen(OSF_ZIP_URL, timeout=15).read()
+            self._load_zip_bytes(raw, source=OSF_ZIP_URL)
+        except Exception as exc:
+            print(f"Could not download OSF archive ({exc}).", file=sys.stderr)
+            print(
+                "osf.io/gnfwp was made private on Dec 13, 2026; this repo does not mirror the zip.",
+                file=sys.stderr,
+            )
+            print(
+                f"Original Dec 13, 2019 SHA-256 (Wayback metadata: {WAYBACK_OSF_META_URL}): {EXPECTED_SHA256}",
+                file=sys.stderr,
+            )
+            print(
+                "If you have a local copy, run: python3 scripts/verify_audit.py --osf-zip /path/to/tgak4.zip",
+                file=sys.stderr,
+            )
+            raise SystemExit(1)
+
+    def _open_local_zip(self, zip_path):
+        raw = zip_path.read_bytes()
+        self._load_zip_bytes(raw, source=zip_path.name)
+
+    def _load_zip_bytes(self, raw, source):
+        zf = zipfile.ZipFile(io.BytesIO(raw))
+        sha256 = hashlib.sha256(raw).hexdigest()
+        md5 = hashlib.md5(raw).hexdigest()
+        print(f"Loaded archive ({source}, {len(raw):,} bytes)")
+        print(f"  SHA-256: {sha256}")
+        print(f"  MD5:     {md5}")
+        if sha256 != EXPECTED_SHA256:
+            print(f"  WARNING: SHA-256 differs from expected Dec 13, 2019 OSF zip ({EXPECTED_SHA256})")
+        else:
+            print(f"  Matches Dec 13, 2019 OSF archive checksum (Wayback metadata: {WAYBACK_OSF_META_URL})")
+        self.zf = zf
 
     def read_text(self, rel_path):
         if self.osf_dir is not None:
@@ -233,11 +281,12 @@ def verify_section_3(loader):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Verify Sections 1-3 of README.md from osf.io/gnfwp.")
+    parser = argparse.ArgumentParser(description="Verify Sections 1-3 of README.md from osf.io/gnfwp or a local copy.")
     parser.add_argument("--osf-dir", default=None, help="Path to unzipped 'Bamboo Ceiling Data and R Code' folder.")
+    parser.add_argument("--osf-zip", default=None, help="Path to a local copy of tgak4.zip.")
     args = parser.parse_args()
 
-    loader = OSFLoader(args.osf_dir)
+    loader = OSFLoader(osf_dir=args.osf_dir, osf_zip=args.osf_zip)
     verify_section_1(loader)
     verify_section_2(loader)
     verify_section_3(loader)
