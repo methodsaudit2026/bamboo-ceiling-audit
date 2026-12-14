@@ -1,5 +1,9 @@
 # Several 2020–2024 "Bamboo Ceiling" Studies (*PNAS*, *JPSP*, *JAP*) Are Built on Manipulated Data
 
+> **Update (Dec 13, 2026):** The authors' 2020 *PNAS* OSF repository ([`osf.io/gnfwp`](https://osf.io/gnfwp/)) was made private on December 13, 2026 after being public since December 13, 2019 ([Wayback API record](https://web.archive.org/web/20261212020130/https://api.osf.io/v2/nodes/gnfwp/)). This repo does not mirror their zip file (`tgak4`, 135,484 bytes). Its original checksums are archived in OSF's [Dec 11, 2026 file metadata](https://web.archive.org/web/20261211134915/https://api.osf.io/v2/files/5df3e886f7ca8e000a9943ce/):
+> - **SHA-256:** `89443ffc9e5d32db9b495831275d66c163c210832ffca3d7a13f2e38f2290639`
+> - **MD5:** `aa0252977da23e184c3e9b8a640d0ade`
+
 In 2020, Jackson G. Lu, Richard E. Nisbett, and Michael W. Morris published a *PNAS* paper claiming to explain the "bamboo ceiling"—why East Asians are underrepresented in U.S. leadership while South Asians often reach top roles. Their answer was that East Asians are culturally less assertive. Covered across *The Economist*, *The New York Times*, *Harvard Business Review*, and *Financial Times*, the paper was named a finalist for the Responsible Research in Management Award and launched a flagship series across *PNAS* (2020, 2022), *JPSP* (2022), and *JAP* (2024)—shaping corporate DEI programs, leadership training, and business-school discussions around the premise that the barrier is cultural assertiveness.
 
 Yet every flagship paper in this "bamboo ceiling" series breaks down inside the authors' own files and admissions.
@@ -107,7 +111,7 @@ In `2022 PNAS`, the authors argued that East Asian students participated more an
 
 ## Repository Contents
 
-All primary records referenced above can be verified directly against the authors' public OSF archive ([osf.io/gnfwp](https://osf.io/gnfwp/)), the archived AsPredicted PDFs in `prereg/`, and the standalone verification script in `scripts/` (run `python3 scripts/verify_audit.py`):
+All primary records referenced above can be verified against the authors' 2020 *PNAS* OSF archive ([`osf.io/gnfwp`](https://osf.io/gnfwp/), currently private; pass a local copy via `--osf-zip` or `--osf-dir`), the archived AsPredicted PDFs in `prereg/`, and the standalone script in `scripts/` (run `python3 scripts/verify_audit.py`):
 
 ```text
 bamboo-ceiling-audit/
@@ -120,5 +124,5 @@ bamboo-ceiling-audit/
 │   ├── pnas2022_study4_LJS_R1P_official.pdf   # Archived AsPredicted PDF (2022 PNAS, Study 4)
 │   └── pnas2022_study5_8DZ_RTR_official.pdf   # Archived AsPredicted PDF (2022 PNAS, Study 5)
 └── scripts/
-    └── verify_audit.py                        # Reproduces Sections 1–3 directly from osf.io/gnfwp
+    └── verify_audit.py                        # Reproduces Sections 1–3 from osf.io/gnfwp (or --osf-zip / --osf-dir)
 ```
