@@ -1,5 +1,7 @@
-# Several 2020–2024 "Bamboo Ceiling" Studies (*PNAS*, *JPSP*, *JAP*) Are Built on Manipulated Data
+# Several 2020–2024 "Bamboo Ceiling" Papers (*PNAS*, *JPSP*, *JAP*) Contain Manipulated Data, Undisclosed Exclusions, or False Reporting
 
+> **Update (Dec 16, 2026):** On December 15, 2026, Jackson G. Lu and Michael W. Morris posted a [public response](https://web.archive.org/web/20261215230656/https://docs.google.com/document/d/1fYz8zCDp_RbbAH0WOzy0eYyQ8tADHTXZ/mobilebasic) and a token-restricted Zenodo archive (`10.5281/zenodo.25250546`). See **[`RESPONSE.md`](./RESPONSE.md)** for a rebuttal showing how their defenses are contradicted by their own code and published papers. We leave the original audit below intact as a record (with only the title updated for precision). Their December 15 response supplied the previously missing `Spring 2018` Study 5 election data, a quoted excerpt from a January 2022 *PNAS* revision letter for `2022 PNAS` Studies 4–5, and a screenshot of a pre-October 30, 2019 manuscript draft.
+>
 > **Update (Dec 13, 2026):** The authors' 2020 *PNAS* OSF repository ([`osf.io/gnfwp`](https://osf.io/gnfwp/)) was made private on December 13, 2026 after being public since December 13, 2019 ([Wayback API record](https://web.archive.org/web/20261212020130/https://api.osf.io/v2/nodes/gnfwp/)). This repo does not mirror their zip file (`tgak4`, 135,484 bytes). Its original checksums are archived in OSF's [Dec 11, 2026 file metadata](https://web.archive.org/web/20261211134915/https://api.osf.io/v2/files/5df3e886f7ca8e000a9943ce/):
 > - **SHA-256:** `89443ffc9e5d32db9b495831275d66c163c210832ffca3d7a13f2e38f2290639`
 > - **MD5:** `aa0252977da23e184c3e9b8a640d0ade`
@@ -115,10 +117,12 @@ All primary records referenced above can be verified against the authors' 2020 *
 
 ```text
 bamboo-ceiling-audit/
-├── README.md                                  # Forensic audit
+├── README.md                                  # Original forensic audit (frozen record)
+├── RESPONSE.md                                # Rebuttal to the authors' Dec 15 response
 ├── charts/
-│   ├── chart1_study6a_scale_flip.png          # Section 1: Study 6a raw vs. flipped scores
-│   └── chart2_cherrypicked_spring2018.png     # Section 2: Excluded Spring 2018 cohort
+│   ├── chart1_study6a_scale_flip.png          # Study 6a raw vs. flipped scores
+│   ├── chart2_cherrypicked_spring2018.png     # Study 4 Spring 2018 cohort (original audit)
+│   └── chart_jap2024_timeline_flip.png        # 2024 JAP Study 1 reversed survey timeline (RESPONSE.md)
 ├── prereg/
 │   ├── pnas2020_study5_k98ey_official.pdf     # Archived AsPredicted PDF (2020 PNAS, Study 5)
 │   ├── pnas2022_study4_LJS_R1P_official.pdf   # Archived AsPredicted PDF (2022 PNAS, Study 4)
